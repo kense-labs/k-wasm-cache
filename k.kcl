@@ -1,6 +1,6 @@
 package {
     name = "wasm_cache"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1058 K 模块编译缓存 (系统互操作 / 可移植运行时)"

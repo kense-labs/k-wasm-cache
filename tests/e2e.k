@@ -13,5 +13,7 @@ fn main() {
     let full = wasm_cache::cache_module(c, 2002, 1, 70);
     assert(!full.ok && full.rc == 2);
     assert(wasm_cache::cache_diagnostic(full.rc) == "compiled module cache full");
+    let e1 = wasm_cache::cache_module(c, 0, 1, 50);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }

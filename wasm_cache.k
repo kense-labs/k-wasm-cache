@@ -1,7 +1,7 @@
 namespace wasm_cache;
 
 import std;
-import .internal.core;
+import .internal.wasm_cache_core;
 
 struct CompileCache {
     cap:          i64    = 4,
@@ -25,7 +25,7 @@ fn cache_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn cache_module(c: CompileCache&, mod_hash: i64, abi_ver: i64, artifact_id: i64) -> CacheResult {
-    if !core::valid_entry(mod_hash, abi_ver) || artifact_id <= 0 {
+    if !wasm_cache_core::valid_entry(mod_hash, abi_ver) || artifact_id <= 0 {
         return CacheResult { ok: false, rc: 1, .. };
     }
     for i in 0..c.count {

@@ -1,6 +1,6 @@
 # k-wasm-cache
 
-K1058 · 模块编译缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1058 · 模块编译缓存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 模块编译产物缓存，按内容摘要与引擎 ABI 版本双重键校验命中，防止跨版本误用机器码。
 
@@ -11,7 +11,7 @@ WASM 模块编译产物缓存，按内容摘要与引擎 ABI 版本双重键校�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_cache;`：
 
 ```sh
-k add kense-labs/k-wasm-cache --version "^0.1.0"
+k add kense-labs/k-wasm-cache --version "^0.1.1"
 k lock
 k audit
 ```

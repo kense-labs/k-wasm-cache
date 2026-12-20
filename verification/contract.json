@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 模块编译产物缓存，按内容摘要与引擎 ABI 版本双重键校验命中，防止跨版本误用机器码。",
+  "domain": "缓存槽位、模块哈希与引擎版本组合共 36 组缓存写入与命中查询。",
+  "mutant": [
+    "        if c.hashes[i] == mod_hash && c.abi_vers[i] == abi_ver {",
+    "        if c.hashes[i] == mod_hash {"
+  ]
+}

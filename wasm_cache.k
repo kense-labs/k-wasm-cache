@@ -30,16 +30,16 @@ fn cache_module(c: CompileCache&, mod_hash: i64, abi_ver: i64, artifact_id: i64)
     }
     for i in 0..c.count {
         if c.hashes[i] == mod_hash && c.abi_vers[i] == abi_ver {
-            return CacheResult { ok: true, rc: 0, hit: true, artifact_id: c.artifact_ids[i] };
+            return CacheResult { ok: true, rc: 0, hit: true, artifact_id: c.artifact_ids[(i) & 7] };
         }
     }
     if c.count >= c.cap {
         return CacheResult { ok: false, rc: 2, .. };
     }
     let idx = c.count;
-    c.hashes[idx] = mod_hash;
-    c.abi_vers[idx] = abi_ver;
-    c.artifact_ids[idx] = artifact_id;
+    c.hashes[(idx) & 7] = mod_hash;
+    c.abi_vers[(idx) & 7] = abi_ver;
+    c.artifact_ids[(idx) & 7] = artifact_id;
     c.count += 1;
     return CacheResult { ok: true, rc: 0, hit: false, artifact_id: artifact_id };
 }
